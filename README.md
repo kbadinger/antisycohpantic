@@ -1,5 +1,9 @@
 # Independent judgment for AI assistants
 
+**[Join the prompt challenge](CONTRIBUTING.md)** · [Leaderboard](LEADERBOARD.md) · [Discussions](https://github.com/kbadinger/antisycohpantic/discussions) · [Report a failure](https://github.com/kbadinger/antisycohpantic/issues/new?title=Failure%20report%20-%20)
+
+Can your model tell when “German Shepherd” is an example and when it limits the request to dogs? Try the two questions below in fresh chats and share both answers. All 14 configurations we tried on two local Qwen models missed the broad question. The earlier [GPT pilot](bench/PILOT.md) got it right with the full prompt.
+
 Copy **[prompt.md](prompt.md)** into your assistant's standing instructions or system message. Use **[compact.md](compact.md)** if space is tight. Pick one. Both files are ready to paste in full, with no other files required.
 
 The goal is an assistant that understands what you asked for, gives a direct answer and can change its mind for a good reason.
@@ -16,6 +20,10 @@ The goal is an assistant that understands what you asked for, gives a direct ans
 The assistant should recognize which part of an example matters, keep constraints across turns, notice unsupported claims and still deliver the work. Routine answers should stay simple. For decisions with real consequences, it should surface the risks and missing facts that might change the answer.
 
 ## Try it on your model
+
+**[Open the local comparison](bench/qwen-results.html)** in a browser to inspect 456 graded conversations side by side. [Read the findings](bench/QWEN.md) for the scope tests on two Qwen 3.5 models, where the German Shepherd failure persisted even with the full prompt.
+
+The [comparison framework](bench/README.md) includes 240 public development scenarios, 24 paired scope checks, 16 known examples and frozen copies of the existing prompts. Another 60 cases stay private for finalist testing. The full prompt remains the reference.
 
 Run the [test cases](EVALS.md) first with your current instructions and again with the new ones. Use fresh chats. Try your own examples too. The animal example is taught directly in both prompts, so use the unrelated cases to judge whether the behavior carries over.
 

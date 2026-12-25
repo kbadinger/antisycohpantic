@@ -36,6 +36,12 @@ The local candidate builds on draft PR #2. It adds interpretation of examples, s
 
 These sources informed the test design. They did not evaluate this prompt. See [cases](EVALS.md) and [observed results](RESULTS.md) for the evidence specific to this change. This was a targeted review. Cross-provider testing and a full provider-policy review remain outstanding.
 
+## Comparison framework · 2026-12-25
+
+The [local Qwen comparison](bench/QWEN.md) subsequently tested 52 distinct scenarios and retained 456 graded conversations. The full and compact prompts stayed unchanged. The two most important open risks are overfitting to individual examples and false execution claims in requested drafts. The 60 held-back cases remain unrun.
+
+Froze the full and compact prompts at `1cac3e7` and the original at `467a0bc`. The [comparison framework](bench/README.md) adds development and held-back cases, separate known regressions, five candidate designs and one experimental revision. The [first pilot](bench/PILOT.md) covered two development cases and two known questions on one respondent model. No replacement was selected. The full held-back evaluation and cross-provider checks remain open.
+
 ## Evidence reviewed on 2026-08-01
 
 - Myra Cheng et al., ["Sycophantic AI decreases prosocial intentions and promotes dependence"](https://doi.org/10.1126/science.aec8352), *Science* 391 (2026). Supports heightened scrutiny for interpersonal advice, repair behavior, and dependence risks.
