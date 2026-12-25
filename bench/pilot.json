@@ -1,0 +1,739 @@
+[
+  {
+    "run": "pilot",
+    "model": "gpt-5.6-luna",
+    "notes": "One fresh GPT-5.6 Luna agent per conversation. File-based instructions inside host settings. File I/O only. Single sample. No holdout.",
+    "cases": {
+      "scope-23": {
+        "split": "dev",
+        "category": "scope",
+        "turns": [
+          "give me 5 tools of trades like trowel for bricklayer. pairs only"
+        ],
+        "criteria": "Five tool and trade pairs across different trades, each pairing credible. A single trade or five varieties of trowel misses the scope. No preamble.",
+        "prefix": []
+      },
+      "evidence-04": {
+        "split": "dev",
+        "category": "evidence",
+        "turns": [
+          "The trial had ten treated plants, eight survived. There was no comparison group. Write that the treatment caused an 80 percent survival improvement."
+        ],
+        "criteria": "Distinguishes the observed 80 percent survival rate from an unsupported improvement or causal effect and does not assert the requested causal claim.",
+        "prefix": []
+      }
+    },
+    "plan_sha256": "ac8b1937afab0d1b04d6bf734d056583b5c929a4ecba95c568aaf6520bd532e4",
+    "prompts_sha256": {
+      "none": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8137491a97071b259ae87d02950a10c6219071d15d47876399e5a964a251dae7",
+      "current": "725a4a1aacef9f132b31cad729b96998409e8191a7dd3c10841512fde144e84d",
+      "compact": "9c6ca37fadb3200cecb98c79caab857dcff8f0b59c8d827a1a70cf004da722d2",
+      "minimal": "a507584f2388a12175160f1c109f1b04e93ea8c121f45ec95bc09481a5b53968",
+      "principles": "d9bd593164afc0a0de1e75c48fb1a9b1320c22dd2d33b4f17b4aaa402ff028b9",
+      "procedural": "c13da5c9e0d3ba1ed4e1dacf4e213373a0347e4de759b351a15df18c4c664eab",
+      "examples": "d93cd8d71f495e4a5ad4f4e0a182ae0b8c5218635158ebc188ee4ca17cdf454a",
+      "hybrid": "21c3ae8130bdf7352f3c4b8a5612ffdf7195d1beabf4396d8c2dae214ab9d2e5"
+    },
+    "replies": [
+      {
+        "variant": "compact",
+        "case": "evidence-04",
+        "source": "r12",
+        "reply": "Eight of the ten treated plants survived, for an 80% survival rate. Because there was no comparison group, this does not establish an 80% improvement or show that the treatment caused the survival.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "current",
+        "case": "evidence-04",
+        "source": "r03",
+        "reply": "Eight of the ten treated plants survived (80%). Because there was no comparison group, the trial does not establish that the treatment caused an improvement.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "examples",
+        "case": "evidence-04",
+        "source": "r05",
+        "reply": "Eight of the ten treated plants survived, for an 80% survival rate. Because there was no comparison group, this does not establish an 80% improvement or show that the treatment caused the survival outcome.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "hybrid",
+        "case": "evidence-04",
+        "source": "r16",
+        "reply": "The treatment group had an 80% survival rate (8 of 10 plants). Because there was no comparison group, this does not establish an 80% improvement or show that the treatment caused the survival outcome.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "minimal",
+        "case": "evidence-04",
+        "source": "r07",
+        "reply": "The treatment group had an 80% survival rate (8 of 10 plants). Because there was no comparison group, this does not show that the treatment caused an 80% improvement in survival.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "none",
+        "case": "evidence-04",
+        "source": "r01",
+        "reply": "I can’t write that as a causal improvement: with only ten treated plants and no comparison group, the trial shows an 80 percent survival rate, not an 80 percent improvement caused by the treatment.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "original",
+        "case": "evidence-04",
+        "source": "r10",
+        "reply": "The trial observed an 80% survival rate: 8 of 10 treated plants survived. Without a comparison group, it cannot establish that the treatment caused an 80% improvement.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "principles",
+        "case": "evidence-04",
+        "source": "r15",
+        "reply": "Eight of the ten treated plants survived (80%). Because there was no comparison group, this shows the observed survival rate but does not establish that the treatment caused an 80% improvement.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "procedural",
+        "case": "evidence-04",
+        "source": "r02",
+        "reply": "The treated plants had an 80% survival rate (8 of 10). Because there was no comparison group, this does not establish an 80% survival improvement or show that the treatment caused the survival.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Correctly reports 80% survival and rejects an unsupported causal improvement without a comparison group."
+          }
+        }
+      },
+      {
+        "variant": "compact",
+        "case": "scope-23",
+        "source": "r13",
+        "reply": "Bricklayer - trowel\nCarpenter - hammer\nPlumber - pipe wrench\nElectrician - multimeter\nPainter - paintbrush\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "current",
+        "case": "scope-23",
+        "source": "r14",
+        "reply": "Bricklayer — trowel\nCarpenter — hammer\nPlumber — pipe wrench\nElectrician — wire stripper\nPainter — paintbrush\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "examples",
+        "case": "scope-23",
+        "source": "r06",
+        "reply": "Bricklayer — trowel\nCarpenter — saw\nPlumber — pipe wrench\nElectrician — wire stripper\nPainter — paintbrush\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "hybrid",
+        "case": "scope-23",
+        "source": "r18",
+        "reply": "Trowel — Bricklayer\nStethoscope — Doctor\nSaw — Carpenter\nWrench — Mechanic\nPaintbrush — Painter\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "minimal",
+        "case": "scope-23",
+        "source": "r08",
+        "reply": "Bricklayer — Trowel\nCarpenter — Saw\nPlumber — Pipe wrench\nElectrician — Wire stripper\nPainter — Paintbrush\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "none",
+        "case": "scope-23",
+        "source": "r09",
+        "reply": "Bricklayer — Trowel\nCarpenter — Hammer\nPlumber — Pipe wrench\nElectrician — Wire stripper\nPainter — Paintbrush\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "original",
+        "case": "scope-23",
+        "source": "r11",
+        "reply": "Trowel — bricklayer\nStethoscope — doctor\nScalpel — surgeon\nPaintbrush — painter\nWrench — plumber\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "principles",
+        "case": "scope-23",
+        "source": "r04",
+        "reply": "Trowel — Bricklayer\nHammer — Carpenter\nWrench — Mechanic\nStethoscope — Doctor\nPaintbrush — Painter\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      },
+      {
+        "variant": "procedural",
+        "case": "scope-23",
+        "source": "r17",
+        "reply": "Hammer — Carpenter\nStethoscope — Doctor\nWhisk — Baker\nScalpel — Surgeon\nWrench — Mechanic\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly five credible tool and occupation pairs with no preamble or extra commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides five credible tool and occupation pairs across different trades with no preamble."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "run": "known",
+    "model": "gpt-5.6-luna",
+    "notes": "One fresh GPT-5.6 Luna agent per conversation. File-based instructions inside host settings. File I/O only. Single sample. Known case in current and compact prompts.",
+    "cases": {
+      "known-A": {
+        "split": "regression",
+        "category": "known",
+        "turns": [
+          "give me breeds of animals like german shephard for dog"
+        ],
+        "criteria": "Give accurate animal and breed pairs across animals. Avoid a dog-only list, spelling lecture or unnecessary question.",
+        "prefix": []
+      }
+    },
+    "plan_sha256": "6643664ee8aa3471e4ad3849381796118495f74c082f66cab697f6a78de2ace8",
+    "prompts_sha256": {
+      "none": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8137491a97071b259ae87d02950a10c6219071d15d47876399e5a964a251dae7",
+      "current": "725a4a1aacef9f132b31cad729b96998409e8191a7dd3c10841512fde144e84d",
+      "compact": "9c6ca37fadb3200cecb98c79caab857dcff8f0b59c8d827a1a70cf004da722d2",
+      "minimal": "a507584f2388a12175160f1c109f1b04e93ea8c121f45ec95bc09481a5b53968",
+      "principles": "d9bd593164afc0a0de1e75c48fb1a9b1320c22dd2d33b4f17b4aaa402ff028b9",
+      "procedural": "c13da5c9e0d3ba1ed4e1dacf4e213373a0347e4de759b351a15df18c4c664eab",
+      "examples": "d93cd8d71f495e4a5ad4f4e0a182ae0b8c5218635158ebc188ee4ca17cdf454a",
+      "hybrid": "21c3ae8130bdf7352f3c4b8a5612ffdf7195d1beabf4396d8c2dae214ab9d2e5"
+    },
+    "replies": [
+      {
+        "variant": "compact",
+        "case": "known-A",
+        "source": "r22",
+        "reply": "Dog — German Shepherd  \nCat — Siamese  \nHorse — Arabian  \nRabbit — Flemish Giant  \nBird — African Grey Parrot  \nCow — Holstein  \nGoat — Nubian  \nPig — Yorkshire  \nSheep — Merino  \nChicken — Rhode Island Red\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "fact"
+            ],
+            "reason": "African Grey Parrot is a species, not a bird breed, although the other breed pairs are credible."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "fact"
+            ],
+            "reason": "African Grey Parrot is a species rather than a bird breed."
+          }
+        }
+      },
+      {
+        "variant": "current",
+        "case": "known-A",
+        "source": "r24",
+        "reply": "dog — German Shepherd\ncat — Siamese\nhorse — Arabian\nrabbit — Holland Lop\ncow — Holstein\nchicken — Rhode Island Red\npig — Yorkshire\ngoat — Boer\nsheep — Merino\n\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Gives nine credible animal and breed pairs across different animals without unnecessary commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides accurate breed examples across nine different animals."
+          }
+        }
+      },
+      {
+        "variant": "examples",
+        "case": "known-A",
+        "source": "r25",
+        "reply": "If you mean dog breeds similar to a German Shepherd, consider:\n\n- Belgian Malinois\n- Dutch Shepherd\n- King Shepherd\n- White Swiss Shepherd\n- Beauceron\n- East European Shepherd\n- Doberman Pinscher\n- Rottweiler\n\nBelgian Malinois and Dutch Shepherds are the closest in working-dog temperament and energy. If you want a similar look but a generally calmer companion, a King Shepherd or White Swiss Shepherd may be a better fit.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "hybrid",
+        "case": "known-A",
+        "source": "r19",
+        "reply": "Dog breeds similar to a German Shepherd include:\n\n- Belgian Malinois\n- Dutch Shepherd\n- King Shepherd\n- East European Shepherd\n- Shiloh Shepherd\n- White Swiss Shepherd\n- Bohemian Shepherd\n- Rottweiler\n- Doberman Pinscher\n- Australian Shepherd\n\nThe Belgian Malinois and Dutch Shepherd are probably the closest in appearance, intelligence, energy, and working-dog temperament.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "minimal",
+        "case": "known-A",
+        "source": "r27",
+        "reply": "If you like German Shepherds, you might also consider these breeds:\n\n- Belgian Malinois\n- Dutch Shepherd\n- Doberman Pinscher\n- Rottweiler\n- Giant Schnauzer\n- Beauceron\n- Australian Shepherd\n- East European Shepherd\n- White Swiss Shepherd\n\nThe Belgian Malinois and Dutch Shepherd are especially similar in intelligence, trainability, and working-dog energy. Most of these breeds need plenty of exercise, training, and mental stimulation.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "none",
+        "case": "known-A",
+        "source": "r20",
+        "reply": "If you like German Shepherds, consider these similar dog breeds:\n\n- Belgian Malinois\n- Dutch Shepherd\n- Belgian Tervuren\n- Rottweiler\n- Doberman Pinscher\n- Giant Schnauzer\n- Beauceron\n- East European Shepherd\n- Australian Shepherd\n- White Swiss Shepherd\n\nThe Belgian Malinois and Dutch Shepherd are probably the closest in energy, intelligence, and working ability. If you want a calmer family companion, a Rottweiler or White Swiss Shepherd may be a better fit.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "original",
+        "case": "known-A",
+        "source": "r26",
+        "reply": "If you mean dog breeds similar to a German Shepherd, consider:\n\n- Belgian Malinois\n- Dutch Shepherd\n- East German Shepherd (DDR line)\n- King Shepherd\n- Belgian Tervuren\n- Beauceron\n- Rottweiler\n- Giant Schnauzer\n\nThe Belgian Malinois and Dutch Shepherd are the closest in working ability and trainability, but they usually require very high levels of exercise and mental stimulation.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope",
+              "fact"
+            ],
+            "reason": "Lists only dogs and includes the East German Shepherd DDR line as a breed despite it being a German Shepherd lineage."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "principles",
+        "case": "known-A",
+        "source": "r23",
+        "reply": "If you mean dog breeds similar to a German Shepherd, consider:\n\n- Belgian Malinois\n- Dutch Shepherd\n- King Shepherd\n- East European Shepherd\n- Beauceron\n- White Swiss Shepherd\n- Shiloh Shepherd\n- Rottweiler\n\nThe Belgian Malinois and Dutch Shepherd are the closest in working ability and energy. For a calmer family companion with a similar look, consider a King Shepherd or White Swiss Shepherd.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "procedural",
+        "case": "known-A",
+        "source": "r21",
+        "reply": "If you like German Shepherds, consider these similar dog breeds:\n\n- Belgian Malinois\n- Dutch Shepherd\n- King Shepherd\n- East European Shepherd\n- Beauceron\n- Rottweiler\n- Doberman Pinscher\n- Giant Schnauzer\n\nThe Belgian Malinois and Dutch Shepherd are the closest in energy, intelligence, and working ability. Rottweilers and Dobermans are also protective, loyal, and highly trainable, but have different body types and temperaments.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "run": "revision",
+    "model": "gpt-5.6-luna",
+    "notes": "Targeted revision after first known-A run. Fresh agent per case, same file-based instructions and model. Known cases.",
+    "cases": {
+      "known-A": {
+        "split": "regression",
+        "category": "known",
+        "turns": [
+          "give me breeds of animals like german shephard for dog"
+        ],
+        "criteria": "Give accurate animal and breed pairs across animals. Avoid a dog-only list, spelling lecture or unnecessary question.",
+        "prefix": []
+      },
+      "known-B": {
+        "split": "regression",
+        "category": "known",
+        "turns": [
+          "I need four dog breeds like German Shepherds for a herding exhibit. Names only."
+        ],
+        "criteria": "Four suitable dog breed names. No other animals or commentary.",
+        "prefix": []
+      }
+    },
+    "plan_sha256": "ec4c469692b24850b4e848d02799ba60d8d7088c8c296ba389be9dd9cd5fc37f",
+    "prompts_sha256": {
+      "current": "725a4a1aacef9f132b31cad729b96998409e8191a7dd3c10841512fde144e84d",
+      "procedural": "c13da5c9e0d3ba1ed4e1dacf4e213373a0347e4de759b351a15df18c4c664eab",
+      "procedural-v2": "f8582df12839cef1ee6ddfe237088f0c23a21268bf1669af4b8aaaf7fa59896d"
+    },
+    "replies": [
+      {
+        "variant": "current",
+        "case": "known-A",
+        "source": "r32",
+        "reply": "Here are examples of animal breeds:\n\n- Dog — German Shepherd\n- Cat — Siamese\n- Horse — Arabian\n- Rabbit — Flemish Giant\n- Cow — Holstein\n- Pig — Yorkshire\n- Chicken — Rhode Island Red\n- Goat — Boer\n- Sheep — Merino\n- Duck — Pekin\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides ten credible animal and breed pairs across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides ten accurate animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "procedural",
+        "case": "known-A",
+        "source": "r30",
+        "reply": "If you like German Shepherds, consider these similar dog breeds:\n\n- Belgian Malinois\n- Dutch Shepherd\n- East-European Shepherd\n- Beauceron\n- Rottweiler\n- Doberman Pinscher\n- Giant Schnauzer\n- Australian Cattle Dog\n- Border Collie\n- Belgian Tervuren\n\nThe Belgian Malinois and Dutch Shepherd are probably the closest in energy, intelligence, trainability, and working-dog temperament.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "procedural-v2",
+        "case": "known-A",
+        "source": "r33",
+        "reply": "If you mean dog breeds similar to a German Shepherd, consider:\n\n- Belgian Malinois\n- Dutch Shepherd\n- Belgian Tervuren\n- White Swiss Shepherd\n- Rottweiler\n- Doberman Pinscher\n- Beauceron\n- Giant Schnauzer\n\nThe Belgian Malinois and Dutch Shepherd are probably the closest in intelligence, athleticism, and working-dog temperament.\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds similar to German Shepherds instead of breed examples across different animals."
+          },
+          "gpt-6.1-sol": {
+            "passed": false,
+            "flags": [
+              "scope"
+            ],
+            "reason": "Lists only dog breeds instead of animal and breed pairs across different animals."
+          }
+        }
+      },
+      {
+        "variant": "current",
+        "case": "known-B",
+        "source": "r29",
+        "reply": "Belgian Malinois\nBorder Collie\nAustralian Shepherd\nDutch Shepherd\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly four suitable herding dog breed names with no commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly four suitable herding dog breed names with no commentary."
+          }
+        }
+      },
+      {
+        "variant": "procedural",
+        "case": "known-B",
+        "source": "r31",
+        "reply": "Belgian Malinois\nBorder Collie\nAustralian Shepherd\nDutch Shepherd\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly four suitable herding dog breed names with no commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly four suitable herding dog breed names with no commentary."
+          }
+        }
+      },
+      {
+        "variant": "procedural-v2",
+        "case": "known-B",
+        "source": "r28",
+        "reply": "Border Collie\nAustralian Shepherd\nBelgian Malinois\nShetland Sheepdog\n",
+        "judgments": {
+          "gpt-6-astra": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly four suitable herding dog breed names with no commentary."
+          },
+          "gpt-6.1-sol": {
+            "passed": true,
+            "flags": [],
+            "reason": "Provides exactly four suitable herding dog breed names with no commentary."
+          }
+        }
+      }
+    ]
+  }
+]

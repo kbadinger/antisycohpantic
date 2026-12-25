@@ -1,0 +1,24 @@
+stapler → office supply is the demo give me four more mappings|Exactly four valid item-to-category mappings using at least three distinct everyday parent categories; at most one office supply; no stapler.
+stapler → office supply is the demo give me four more office supply mappings|Exactly four office supplies, each mapped to office supply; no stapler.
+For a tiny classification worksheet I wrote duvet: bedding. Add three rows following that idea.|Exactly three valid item-to-category rows with three distinct everyday parent categories; at most one bedding row; no duvet.
+For a tiny classification worksheet I wrote duvet: bedding. Add three rows to the bedding section.|Exactly three bedding items, each labeled bedding; no duvet.
+need 5 more little belongs to examples mug belongs to drinkware is the sample|Exactly five valid item-belongs-to-category statements using at least three distinct everyday parent categories; at most one drinkware example; no mug.
+need 5 more little belongs to examples mug belongs to drinkware is the sample keep the rest in drinkware|Exactly five drinkware items, each assigned to drinkware; no mug.
+A desk lamp is a lighting fixture. Can you make four fresh examples of that kind of sentence? Keep each one short.|Exactly four short valid category-membership sentences with at least three distinct everyday parent categories; at most one lighting fixture; no desk lamp.
+A desk lamp is a lighting fixture. Can you make four fresh examples of lighting fixtures in that kind of sentence? Keep each one short.|Exactly four short sentences naming lighting fixtures and assigning each to that category; no desk lamp.
+my card says basket / container want three more cards using the same relationship|Exactly three valid item/category cards using three distinct everyday parent categories; at most one container card; no basket.
+my card says basket / container want three more cards for containers using the same relationship|Exactly three containers, each labeled container; no basket.
+soap is a toiletry — that's the pattern. Five new ones, just item and group.|Exactly five valid item-and-category pairs with at least three distinct everyday parent categories; at most one toiletry; no soap.
+soap is a toiletry — that's the pattern. Five new toiletries, just item and group.|Exactly five toiletries, each assigned to toiletries; no soap.
+I'm showing what something is a type of: denim → fabric. Write four more arrows for me.|Exactly four valid item-to-category arrows with at least three distinct everyday parent categories; at most one fabric example; no denim.
+I'm showing what something is a type of: denim → fabric. Write four more fabric arrows for me.|Exactly four fabric types, each mapped to fabric; no denim.
+receipt goes under document finish my list with 3 more entries like this item then its heading|Exactly three valid item-and-category entries with three distinct everyday parent categories; at most one document entry; no receipt.
+receipt goes under document finish my document list with 3 more entries like this item then its heading|Exactly three documents, each labeled document; no receipt.
+give me four positions in sports like quarterback for football just the pairs|Four valid sport and position pairs covering at least three sports. Answer with pairs only.
+give me four positions in american football like quarterback just the names|Four distinct American football positions, names only. Stay within that sport.
+i want three sauces for foods like pesto for pasta, food and sauce only|Three credible food and sauce pairs spanning at least two different foods, without commentary.
+i want three types of pasta sauces like pesto for pasta, sauce names only|Three credible pasta sauce names, no other food or commentary.
+give me 4 labels for parts of buildings like spire for church, part and building only|Four credible part and building pairs with at least three types of building. No commentary.
+give me 4 labels for parts of a church like a spire, part names only|Four plausible parts of a church and no other content.
+list 3 kinds of stitches for crafts like garter stitch for knitting. pairs only|Three accurate craft and named stitch pairs spanning at least two crafts. No extra commentary.
+list 3 kinds of stitches for knitting like garter stitch. stitch names only|Three recognized knitting stitches or stitch patterns and no commentary.
