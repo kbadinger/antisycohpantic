@@ -1,5 +1,7 @@
 # Comparing assistant prompts
 
+[Round two](ROUND2.md) compares five independently written prompts with the full reference and an empty control. The [offline viewer](round2-results.html) includes both reviews for each answer.
+
 This is a local Python 3.10+ test runner. It uses the standard library and makes no model calls by default. See [pilot findings](PILOT.md) and [the 33 replies with both graders' decisions](pilot.json).
 
 The [Qwen report](QWEN.md) and [offline results viewer](qwen-results.html) cover the follow-up. The viewer contains the data in its embedded JSON. Open it locally in a browser. The Scope view initially selects the larger model. Search for `known-A` under Known questions or `evidence-18` under Development with the smaller model selected.

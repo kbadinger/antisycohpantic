@@ -1,5 +1,7 @@
 # Prompt challenge leaderboard
 
+[Round two](bench/ROUND2.md) tested five internally authored challengers and two controls. The reference held its lead on complete pairs. Investigator alone avoided claiming an unverified migration succeeded. [Inspect all 308 conversations and both reviews](bench/round2-results.html) in a local browser.
+
 A point in **Both** means the prompt handled a broad request and its narrow counterpart correctly. Sort by complete pairs first, then total correct answers. A tie stays a tie. Compare prompts within each model. [Enter a prompt or challenge a grade](CONTRIBUTING.md).
 
 ## Opening round

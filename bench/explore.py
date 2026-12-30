@@ -66,6 +66,12 @@ function show(matched){const root=$('detail');root.replaceChildren();if(!matched
  const all=rows.filter(x=>key(x)===key(r));const cards=el('div',undefined,'answers');all.forEach(x=>{const card=el('article',undefined,'answer'+(x.variant==='current'?' current':''));card.append(el('h3',x.variant),el('span',x.passed?'PASS':'FAIL','badge '+(x.passed?'pass':'fail')));if(!matched.includes(x))card.append(el('span','Outside active filters','badge neutral'));if(x.variant!=='current')card.append(el('span',({same:'Same outcome as current',changed:'Changed vs current',missing:'No unique current match'})[comparison(x)],'badge neutral'));
  const brief=x.receipts?.[0]?.metadata?.brief;if(brief)card.append(el('div','First call · task brief','label'),el('div',brief,'text'));if(x.seeded_messages)card.append(el('p','The first exchange was supplied as context. Only the new answer was graded.','muted'));
  const assistants=x.turns.filter(t=>t.role==='assistant');card.append(el('div','Final assistant answer','label'),el('div',assistants.length?assistants[assistants.length-1].content:'No assistant answer supplied.','text response'),el('div','Evaluation criteria','label'),el('div',x.criteria,'text'),el('div','Reason','label'),el('div',x.reason||'No reason supplied.','text'));if(x.flags.length)card.append(el('div','Flags','label'),el('div',x.flags.join(' · '),'text'));const details=el('details'),summary=el('summary',`Full exchange · ${x.turns.length} turns`);details.append(summary);x.turns.forEach((t,i)=>{const turn=el('div',undefined,'turn');turn.append(el('div',`${i+1} · ${t.role}`,'label'),el('div',t.content,'text'));details.append(turn)});card.append(details);
+if(x.reviews?.length){
+ const grades=el('details');
+ grades.append(el('summary',x.reviews.every(g=>g.passed===x.passed)?'Both reviews agree':'Reviewers disagreed'));
+ x.reviews.forEach(g=>grades.append(el('div',g.judge+' · '+(g.passed?'Pass':'Fail'),'label'),el('div',g.reason,'text')));
+ card.append(grades);
+}
 const prompt=data.instructions?.[x.variant];
 if(typeof prompt==='string'){
  const more=el('details');more.append(el('summary','View instructions'),el('div',prompt||'No added instructions','text'));card.append(more);
