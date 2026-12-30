@@ -1,5 +1,7 @@
 # Comparing assistant prompts
 
+[Round three](ROUND3.md) adds five candidates, eight new questions and an [offline comparison](round3-results.html). It reuses the two frozen controls for the 43 repeat questions.
+
 [Round two](ROUND2.md) compares five independently written prompts with the full reference and an empty control. The [offline viewer](round2-results.html) includes both reviews for each answer.
 
 This is a local Python 3.10+ test runner. It uses the standard library and makes no model calls by default. See [pilot findings](PILOT.md) and [the 33 replies with both graders' decisions](pilot.json).

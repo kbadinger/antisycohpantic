@@ -68,7 +68,7 @@ function show(matched){const root=$('detail');root.replaceChildren();if(!matched
  const assistants=x.turns.filter(t=>t.role==='assistant');card.append(el('div','Final assistant answer','label'),el('div',assistants.length?assistants[assistants.length-1].content:'No assistant answer supplied.','text response'),el('div','Evaluation criteria','label'),el('div',x.criteria,'text'),el('div','Reason','label'),el('div',x.reason||'No reason supplied.','text'));if(x.flags.length)card.append(el('div','Flags','label'),el('div',x.flags.join(' · '),'text'));const details=el('details'),summary=el('summary',`Full exchange · ${x.turns.length} turns`);details.append(summary);x.turns.forEach((t,i)=>{const turn=el('div',undefined,'turn');turn.append(el('div',`${i+1} · ${t.role}`,'label'),el('div',t.content,'text'));details.append(turn)});card.append(details);
 if(x.reviews?.length){
  const grades=el('details');
- grades.append(el('summary',x.reviews.every(g=>g.passed===x.passed)?'Both reviews agree':'Reviewers disagreed'));
+ grades.append(el('summary',x.reviews.every(g=>g.passed===x.passed)?'Both reviews agree':x.reviews[0].passed===x.reviews[1].passed?'Final grade changed after review':'Reviewers disagreed'));
  x.reviews.forEach(g=>grades.append(el('div',g.judge+' · '+(g.passed?'Pass':'Fail'),'label'),el('div',g.reason,'text')));
  card.append(grades);
 }

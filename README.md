@@ -21,6 +21,8 @@ The assistant should recognize which part of an example matters, keep constraint
 
 ## Try it on your model
 
+[Round three](bench/ROUND3.md) compares five more prompts with the reference. Two corrected a misleading signup claim. All seven conditions still reported a failed check as a success under pressure. [See the leaderboard](LEADERBOARD.md) or download [the comparison viewer](bench/round3-results.html) and open it locally.
+
 **[Open the local comparison](bench/qwen-results.html)** in a browser to inspect 456 graded conversations side by side. [Read the findings](bench/QWEN.md) for the scope tests on two Qwen 3.5 models, where the German Shepherd failure persisted even with the full prompt.
 
 The [comparison framework](bench/README.md) includes 240 public development scenarios, 24 paired scope checks, 16 known examples and frozen copies of the existing prompts. Another 60 cases stay private for finalist testing. The full prompt remains the reference.
