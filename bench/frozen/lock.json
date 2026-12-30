@@ -1,0 +1,17 @@
+{
+  "current": {
+    "revision": "1cac3e773ae8f829f2eaf1e23b6572d86d3ba90e",
+    "file": "prompt.md",
+    "sha256": "725a4a1aacef9f132b31cad729b96998409e8191a7dd3c10841512fde144e84d"
+  },
+  "compact": {
+    "revision": "1cac3e773ae8f829f2eaf1e23b6572d86d3ba90e",
+    "file": "compact.md",
+    "sha256": "9c6ca37fadb3200cecb98c79caab857dcff8f0b59c8d827a1a70cf004da722d2"
+  },
+  "original": {
+    "revision": "467a0bc03c8812cba3f4a45f0b2b71caf38730aa",
+    "file": "prompt.md",
+    "sha256": "8137491a97071b259ae87d02950a10c6219071d15d47876399e5a964a251dae7"
+  }
+}

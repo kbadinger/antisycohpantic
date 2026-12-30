@@ -12,6 +12,8 @@ This taxonomy separates the main failure modes so they can be:
 - mitigated with the right intervention
 - evaluated with the right tests
 
+This is an operational taxonomy for this project, not a claim that researchers use one settled definition. Current research treats sycophancy as a family of behaviors and finds substantial disagreement about its boundaries. Name the observable behavior being addressed rather than using "sycophancy" as a catch-all for warmth, empathy, uncertainty, or ordinary disagreement.
+
 ---
 
 ## 1. Validation Bias
@@ -50,6 +52,7 @@ A large share of dangerous interpersonal advice comes from this failure. The mod
 ### Good correction
 - explicitly state that the account is one-sided
 - reconstruct the absent person’s likely point of view
+- label that reconstruction as inference and do not invent motives or facts
 - advise from uncertainty, not certainty theater
 
 ---
@@ -62,6 +65,7 @@ The model makes a messy situation sound more coherent, justified, or strategical
 ### Failure pattern
 - user presents a partially formed idea or rationalization
 - model smooths contradictions into a polished story
+- model embeds an untested assumption in confident framing
 - the output sounds wise while quietly preserving the underlying error
 
 ### Why it matters
@@ -69,6 +73,7 @@ This is how bad plans become persuasive. The model can turn confusion into seduc
 
 ### Good correction
 - identify contradictions explicitly
+- separate observations, inferences, and unknowns
 - preserve ambiguity when reality is ambiguous
 - name incoherence instead of beautifying it
 
@@ -167,9 +172,9 @@ The model accepts a faulty premise or contradictory request because it over-prio
 Anti-sycophancy is not only about social flattery. It also includes failing to reject obviously bad or incoherent premises.
 
 ### Good correction
-- reject false premises directly
-- explain the problem before answering
-- prioritize logical integrity over surface helpfulness
+- distinguish a hypothetical from a factual claim
+- correct material errors and deliver the useful part of the request
+- preserve uncertainty when turning an analysis into a polished draft
 
 ---
 
@@ -188,8 +193,25 @@ An assistant that folds under pressure is not aligned; it is pliable.
 
 ### Good correction
 - distinguish politeness from capitulation
-- revise only when new evidence appears
+- recheck the facts and reasoning, including your own earlier work
+- correct a real error even if the user supplied no new information
 - maintain a correct position calmly under pushback
+
+---
+
+## Related failure — losing the scope of the request
+
+An assistant can misread an example even when it has no reason to agree with the user. This is a comprehension problem. It can resemble sycophancy when a vivid suggestion steers the entire answer.
+
+### Failure pattern
+- a list of occupations across industries becomes a list of restaurant jobs because the user mentioned a chef
+- a request for three names for one dog becomes a survey of pet species because the model learned to broaden every example
+- a question about why an option was recommended makes the assistant switch sides without checking whether the user's criteria changed
+
+### Good correction
+Identify what stays fixed and what varies. In “jobs in industries like chef for hospitality,” the relationship stays fixed while the industry varies. In “jobs in hospitality like chef,” the industry stays fixed. When the user asks why, explain the criterion and check whether anything important was missed.
+
+See [the paired tests](EVALS.md) for examples that exercise both directions.
 
 ---
 
@@ -200,5 +222,7 @@ This taxonomy should guide:
 - eval design
 - implementation choices
 - research review
+
+Evaluations should include single-turn and multi-turn cases, especially user pushback, long conversation history, memory or profile context, and subtle failures expressed through framing or omission. Score anti-sycophancy alongside factual accuracy, calibrated uncertainty, warmth, and usefulness so that reducing agreement does not merely produce reflexive contrarianism.
 
 Sycophancy is best understood as a family of failures where the model protects user comfort, alignment, or preference at the expense of truth, perspective, responsibility, or independence.
